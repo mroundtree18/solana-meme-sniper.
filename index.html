@@ -3,308 +3,344 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Solana Meme Sniper</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif;padding:18px}
-h1{color:#38e8a5;margin-bottom:5px}
-.sub{color:#9eacc2;font-size:13px}
-.card{background:#1b2940;border:1px solid #30415c;border-radius:13px;padding:15px;margin:14px 0}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#263750;padding:12px;border-radius:10px}
+body{margin:0;padding:16px;background:#101827;color:white;font-family:Arial,sans-serif}
+h1{color:#38e8a5;margin-bottom:4px}
+h2{font-size:17px}
+.sub,.muted{color:#9eacc2;font-size:12px}
+.card{background:#1b2940;border:1px solid #30415c;border-radius:13px;padding:15px;margin:13px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.stat{background:#263750;padding:12px;border-radius:9px}
 .stat small{color:#aab8cc}
-.stat strong{display:block;font-size:21px;margin-top:7px}
+.stat strong{display:block;font-size:21px;margin-top:6px}
 .green{color:#38e8a5}
 .red{color:#ff6c78}
-button{background:#25d69a;color:#071b18;border:0;border-radius:9px;padding:12px;font-weight:bold;width:100%;margin-top:8px}
-button:disabled{opacity:.5}
-input{background:#101827;color:white;border:1px solid #40516c;border-radius:8px;padding:10px;width:100%;margin-top:5px}
-.item{border-bottom:1px solid #34445c;padding:12px 0}
+button{background:#25d69a;color:#071b18;border:0;border-radius:9px;padding:13px;font-weight:bold;width:100%;margin-top:8px}
+button.secondary{background:#40516c;color:white}
+button.danger{background:#b84252;color:white}
+input{background:#101827;color:white;border:1px solid #40516c;border-radius:8px;padding:10px;width:100%;margin:5px 0 10px}
+.item{border-bottom:1px solid #34445c;padding:11px 0}
 .item:last-child{border:0}
-.muted{color:#9eacc2;font-size:12px}
-.pill{display:inline-block;background:#314761;padding:4px 8px;border-radius:20px;font-size:11px}
+.pill{display:inline-block;background:#314761;padding:5px 9px;border-radius:20px;font-size:11px}
 .row{display:flex;justify-content:space-between;gap:10px;align-items:center}
-h2{font-size:17px;margin-top:0}
+a{color:#38e8a5}
 </style>
 </head>
 <body>
 
 <h1>Solana Meme Sniper</h1>
-<div class="sub">Automatic scanner and paper trading system</div>
+<div class="sub">New Pump.fun launches · Automatic paper trading</div>
 
 <div class="card">
-<div class="stats">
-<div class="stat"><small>Virtual balance</small><strong id="cash">$100.00</strong></div>
-<div class="stat"><small>Total account value</small><strong id="total">$100.00</strong></div>
-<div class="stat"><small>Open positions</small><strong id="count">0</strong></div>
-<div class="stat"><small>Total profit/loss</small><strong id="pnl">$0.00</strong></div>
-</div>
-</div>
-
-<div class="card">
-<h2>Automatic trading controls</h2>
-<div class="row"><span>Bot status</span><span id="status" class="pill">STOPPED</span></div>
-<p class="muted">The bot scans for qualifying Solana tokens and automatically paper-buys them.</p>
-<button id="start" onclick="startBot()">START AUTO TRADING</button>
-<button onclick="stopBot()" style="background:#40516c;color:white">STOP BOT</button>
+ <div class="stats">
+  <div class="stat"><small>Virtual cash</small><strong id="cash">$100.00</strong></div>
+  <div class="stat"><small>Account value</small><strong id="total">$100.00</strong></div>
+  <div class="stat"><small>Open positions</small><strong id="count">0</strong></div>
+  <div class="stat"><small>Total P/L</small><strong id="pnl">$0.00</strong></div>
+ </div>
 </div>
 
 <div class="card">
-<h2>Trading settings</h2>
-<label class="muted">Amount per trade ($)</label>
-<input id="tradeAmount" type="number" value="10" min="1">
-<label class="muted">Maximum open positions</label>
-<input id="maxPositions" type="number" value="5" min="1">
-<label class="muted">Take profit (%)</label>
-<input id="takeProfit" type="number" value="30">
-<label class="muted">Stop loss (%)</label>
-<input id="stopLoss" type="number" value="15">
-<label class="muted">Minimum liquidity ($)</label>
-<input id="minLiquidity" type="number" value="10000">
-<label class="muted">Minimum 24-hour volume ($)</label>
-<input id="minVolume" type="number" value="20000">
-<button onclick="saveSettings()">SAVE SETTINGS</button>
+ <h2>Bot controls</h2>
+ <div class="row"><span>Connection</span><span id="status" class="pill">DISCONNECTED</span></div>
+ <p class="muted" id="connection">Start the bot to listen for new Pump.fun launches.</p>
+ <button onclick="startBot()">START NEW COIN SNIPER</button>
+ <button class="secondary" onclick="stopBot()">STOP BOT</button>
 </div>
 
 <div class="card">
-<h2>Scanner</h2>
-<div id="scanner" class="muted">Waiting for scanner...</div>
+ <h2>Buy and sell settings</h2>
+ <label class="muted">Amount per paper trade ($)</label>
+ <input id="amount" type="number" value="10" min="1">
+ <label class="muted">Maximum open positions</label>
+ <input id="maxPositions" type="number" value="5" min="1">
+ <label class="muted">Take profit (%)</label>
+ <input id="takeProfit" type="number" value="30">
+ <label class="muted">Stop loss (%)</label>
+ <input id="stopLoss" type="number" value="15">
+ <label class="muted">Minimum launch market cap (SOL)</label>
+ <input id="minMarketCap" type="number" value="20">
+ <label class="muted">Maximum launch market cap (SOL)</label>
+ <input id="maxMarketCap" type="number" value="300">
+ <label class="muted">Minimum creator initial buy (SOL)</label>
+ <input id="minInitialBuy" type="number" value="0">
+ <button onclick="saveSettings()">SAVE SETTINGS</button>
+ <p class="muted">These filters control simulated buys. They do not guarantee a safe token.</p>
 </div>
 
 <div class="card">
-<h2>Open positions</h2>
-<div id="positions" class="muted">No open positions.</div>
+ <h2>Latest new launches</h2>
+ <div id="launches" class="muted">Waiting for new launches...</div>
 </div>
 
 <div class="card">
-<h2>Trade history</h2>
-<div id="history" class="muted">No trades yet.</div>
+ <h2>Open positions</h2>
+ <div id="positions" class="muted">No open positions.</div>
 </div>
 
 <div class="card">
-<button onclick="resetBot()" style="background:#b84252;color:white">RESET PAPER ACCOUNT</button>
-<p class="muted">This resets virtual cash, positions, and history.</p>
+ <h2>Trade history</h2>
+ <div id="history" class="muted">No trades yet.</div>
+</div>
+
+<div class="card">
+ <button class="danger" onclick="resetAccount()">RESET PAPER ACCOUNT</button>
+ <p class="muted">Resets your virtual balance to $100 and clears positions and history.</p>
 </div>
 
 <script>
-const API="https://api.dexscreener.com";
-const KEY="solanaSniperAutoPaperV1";
+const STORAGE="solanaNewLaunchSniperV2";
+const WS_URL="wss://pumpportal.fun/api/data";
+const SOL_PRICE_URL="https://api.dexscreener.com/latest/dex/tokens/So11111111111111111111111111111111111111112";
+const TOKEN_URL="https://api.dexscreener.com/latest/dex/tokens/";
 
-let data=JSON.parse(localStorage.getItem(KEY)||"null")||{
+let account=JSON.parse(localStorage.getItem(STORAGE)||"null")||{
  cash:100,positions:[],history:[],realized:0
 };
 
+let socket=null;
 let running=false;
-let scanTimer=null;
+let reconnectTimer=null;
 let priceTimer=null;
-let scanning=false;
-let pricing=false;
+let priceBusy=false;
+let solUsd=0;
+let launches=[];
+let seen=new Set();
 
-function money(n){
- return "$"+Number(n||0).toFixed(2);
-}
-function save(){
- localStorage.setItem(KEY,JSON.stringify(data));
+function money(n){return "$"+Number(n||0).toFixed(2)}
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
 }
 function settings(){
  return {
-  amount:Math.max(1,Number(document.getElementById("tradeAmount").value)||10),
-  max:Math.max(1,Number(document.getElementById("maxPositions").value)||5),
-  tp:Number(document.getElementById("takeProfit").value)||30,
-  sl:Math.abs(Number(document.getElementById("stopLoss").value)||15),
-  liq:Number(document.getElementById("minLiquidity").value)||10000,
-  vol:Number(document.getElementById("minVolume").value)||20000
+  amount:Math.max(1,Number(amount.value)||10),
+  max:Math.max(1,Number(maxPositions.value)||5),
+  tp:Number(takeProfit.value)||30,
+  sl:Math.abs(Number(stopLoss.value)||15),
+  minMC:Number(minMarketCap.value)||0,
+  maxMC:Number(maxMarketCap.value)||999999,
+  minBuy:Number(minInitialBuy.value)||0
  };
+}
+function save(){
+ localStorage.setItem(STORAGE,JSON.stringify(account));
 }
 function saveSettings(){
  alert("Settings saved.");
 }
-function totalValue(){
- return data.cash+data.positions.reduce((s,p)=>s+p.amount*(p.price/p.entry),0);
+function accountValue(){
+ return account.cash+account.positions.reduce((sum,p)=>
+  sum+p.amount*(p.currentMC/p.entryMC),0);
 }
-function openPnl(){
- return data.positions.reduce((s,p)=>s+p.amount*(p.price/p.entry-1),0);
+function totalProfit(){
+ return account.realized+account.positions.reduce((sum,p)=>
+  sum+p.amount*(p.currentMC/p.entryMC-1),0);
 }
 function render(){
- document.getElementById("cash").textContent=money(data.cash);
- document.getElementById("total").textContent=money(totalValue());
- document.getElementById("count").textContent=data.positions.length;
- const pnl=data.realized+openPnl();
- const pnlEl=document.getElementById("pnl");
- pnlEl.textContent=money(pnl);
- pnlEl.className=pnl>=0?"green":"red";
- document.getElementById("status").textContent=running?"RUNNING":"STOPPED";
+ cash.textContent=money(account.cash);
+ total.textContent=money(accountValue());
+ count.textContent=account.positions.length;
+ pnl.textContent=money(totalProfit());
+ pnl.className=totalProfit()>=0?"green":"red";
+ status.textContent=running?"LISTENING":"DISCONNECTED";
 
- document.getElementById("positions").innerHTML=data.positions.length?
- data.positions.map(p=>{
-  const change=(p.price/p.entry-1)*100;
+ positions.innerHTML=account.positions.length?
+ account.positions.map(p=>{
+  const change=(p.currentMC/p.entryMC-1)*100;
   return `<div class="item">
-   <div class="row"><b>${escapeHtml(p.symbol)}</b><b class="${change>=0?"green":"red"}">${change.toFixed(2)}%</b></div>
-   <div class="muted">Invested ${money(p.amount)} · Current ${money(p.amount*p.price/p.entry)}</div>
-   <div class="muted">Entry ${money(p.entry)} · Now ${money(p.price)}</div>
-   </div>`;
+   <div class="row"><b>${esc(p.symbol)}</b>
+   <b class="${change>=0?"green":"red"}">${change.toFixed(2)}%</b></div>
+   <div class="muted">Entry MC: ${p.entryMC.toFixed(2)} SOL · Current MC: ${p.currentMC.toFixed(2)} SOL</div>
+   <div class="muted">Virtual investment: ${money(p.amount)}</div>
+   <a href="https://dexscreener.com/solana/${encodeURIComponent(p.mint)}" target="_blank">View token</a>
+  </div>`;
  }).join(""):"No open positions.";
 
- document.getElementById("history").innerHTML=data.history.length?
- data.history.slice(0,30).map(h=>
- `<div class="item">
- <div class="row"><b>${escapeHtml(h.symbol)}</b><b class="${h.profit>=0?"green":"red"}">${money(h.profit)}</b></div>
- <div class="muted">${escapeHtml(h.reason)} · ${escapeHtml(h.time)}</div>
- </div>`).join(""):"No trades yet.";
+ history.innerHTML=account.history.length?
+ account.history.slice(0,30).map(h=>
+  `<div class="item">
+   <div class="row"><b>${esc(h.symbol)}</b>
+   <b class="${h.profit>=0?"green":"red"}">${money(h.profit)}</b></div>
+   <div class="muted">${esc(h.reason)} · ${esc(h.time)}</div>
+  </div>`).join(""):"No trades yet.";
+
+ launches.innerHTML=launches.length?
+ launches.map(t=>
+  `<div class="item">
+   <div class="row"><b>${esc(t.symbol||"New token")}</b><span class="pill">${esc(t.marketCap||"MC unavailable")} SOL MC</span></div>
+   <div class="muted">${esc(t.name||"")} · Initial buy: ${Number(t.initialBuy||0).toFixed(3)} SOL</div>
+   <div class="muted">${esc(t.mint)}</div>
+   <a href="https://pump.fun/coin/${encodeURIComponent(t.mint)}" target="_blank">View on Pump.fun</a>
+  </div>`).join(""):"Waiting for new launches...";
  save();
 }
-function escapeHtml(s){
- return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- })[c]);
-}
-async function getToken(address){
- const r=await fetch(API+"/latest/dex/tokens/"+address);
- if(!r.ok)throw Error("Price lookup failed");
+async function getSolPrice(){
+ const r=await fetch(SOL_PRICE_URL);
+ if(!r.ok)throw Error("SOL price unavailable");
  const j=await r.json();
- const pairs=(j.pairs||[]).filter(p=>p.chainId==="solana"&&Number(p.priceUsd)>0);
- pairs.sort((a,b)=>(Number(b.liquidity?.usd)||0)-(Number(a.liquidity?.usd)||0));
- return pairs[0]||null;
+ const pair=(j.pairs||[]).find(p=>p.chainId==="solana"&&p.priceUsd);
+ if(!pair)throw Error("Could not find SOL price");
+ solUsd=Number(pair.priceUsd);
+ if(!solUsd)throw Error("Invalid SOL price");
 }
-async function scan(){
- if(!running||scanning)return;
- scanning=true;
- document.getElementById("scanner").textContent="Scanning Solana tokens...";
+function connect(){
+ if(!running)return;
  try{
-  const r=await fetch(API+"/token-profiles/latest/v1");
-  if(!r.ok)throw Error("Scanner unavailable");
-  const profiles=await r.json();
-  const tokens=(profiles||[]).filter(x=>x.chainId==="solana").slice(0,20);
-  let found=0;
-  const s=settings();
-
-  for(const token of tokens){
-   if(!running)break;
-   if(data.positions.length>=s.max||data.cash<s.amount)break;
-   if(data.positions.some(p=>p.address===token.tokenAddress))continue;
-
+  socket=new WebSocket(WS_URL);
+  socket.onopen=()=>{
+   if(!running){socket.close();return;}
+   status.textContent="LISTENING";
+   connection.textContent="Connected to PumpPortal. Listening for new Pump.fun token launches.";
+   socket.send(JSON.stringify({method:"subscribeNewToken"}));
+  };
+  socket.onmessage=(event)=>{
    try{
-    const pair=await getToken(token.tokenAddress);
-    if(!pair)continue;
-
-    const liquidity=Number(pair.liquidity?.usd)||0;
-    const volume=Number(pair.volume?.h24)||0;
-    const price=Number(pair.priceUsd)||0;
-    const address=token.tokenAddress;
-
-    if(liquidity<s.liq||volume<s.vol||!price)continue;
-
-    found++;
-    document.getElementById("scanner").textContent=
-      "Found "+found+" qualifying token(s). Checking buy conditions...";
-
-    buyPaper({
-     address,
-     symbol:pair.baseToken?.symbol||"UNKNOWN",
-     name:pair.baseToken?.name||"Unknown token",
-     price,
-     liquidity,
-     volume
-    });
+    const msg=JSON.parse(event.data);
+    handleLaunch(msg);
    }catch(e){}
-  }
-  document.getElementById("scanner").textContent=
-   "Scan complete. Qualifying tokens: "+found+
-   ". Next scan in 30 seconds.";
+  };
+  socket.onerror=()=>{
+   connection.textContent="WebSocket connection error. Reconnecting...";
+  };
+  socket.onclose=()=>{
+   socket=null;
+   if(running){
+    status.textContent="RECONNECTING";
+    connection.textContent="Connection closed. Trying again...";
+    reconnectTimer=setTimeout(connect,4000);
+   }
+  };
  }catch(e){
-  document.getElementById("scanner").textContent=
-   "Scanner error: "+e.message+". Will retry.";
- }finally{
-  scanning=false;
-  render();
+  reconnectTimer=setTimeout(connect,4000);
  }
 }
-function buyPaper(t){
- const s=settings();
- if(!running||data.positions.length>=s.max||data.cash<s.amount)return;
- if(data.positions.some(p=>p.address===t.address))return;
+async function handleLaunch(msg){
+ if(!running)return;
+ if(msg.txType!=="create"||!msg.mint)return;
+ if(seen.has(msg.mint))return;
+ seen.add(msg.mint);
 
- data.cash-=s.amount;
- data.positions.push({
-  address:t.address,
-  symbol:t.symbol,
-  name:t.name,
-  entry:t.price,
-  price:t.price,
-  amount:s.amount,
-  boughtAt:Date.now()
- });
- data.history.unshift({
-  symbol:t.symbol,
-  profit:0,
-  reason:"AUTOMATIC PAPER BUY",
-  time:new Date().toLocaleString()
- });
+ const launch={
+  mint:msg.mint,
+  name:msg.name||"Unknown",
+  symbol:msg.symbol||"UNKNOWN",
+  marketCap:Number(msg.marketCapSol)||0,
+  initialBuy:Number(msg.initialBuy)||0
+ };
+ launches.unshift(launch);
+ launches=launches.slice(0,25);
  render();
-}
-async function updatePrices(){
- if(!running||pricing)return;
- pricing=true;
+
+ const s=settings();
+ if(!launch.marketCap)return;
+ if(launch.marketCap<s.minMC||launch.marketCap>s.maxMC)return;
+ if(launch.initialBuy<s.minBuy)return;
+ if(account.positions.length>=s.max||account.cash<s.amount)return;
+ if(account.positions.some(p=>p.mint===launch.mint))return;
+
  try{
-  for(const p of [...data.positions]){
+  if(!solUsd)await getSolPrice();
+  const entryFDV=launch.marketCap*solUsd;
+  if(!entryFDV)return;
+
+  account.cash-=s.amount;
+  account.positions.push({
+   mint:launch.mint,
+   symbol:launch.symbol,
+   name:launch.name,
+   amount:s.amount,
+   entryMC:launch.marketCap,
+   currentMC:launch.marketCap,
+   entryFDV,
+   opened:Date.now()
+  });
+  account.history.unshift({
+   symbol:launch.symbol,
+   profit:0,
+   reason:"AUTOMATIC NEW-LAUNCH PAPER BUY",
+   time:new Date().toLocaleString()
+  });
+  render();
+ }catch(e){
+  connection.textContent="Launch detected, but SOL price lookup failed. Paper buy skipped.";
+ }
+}
+async function updatePositions(){
+ if(!running||priceBusy||!account.positions.length)return;
+ priceBusy=true;
+ try{
+  for(const p of [...account.positions]){
    if(!running)break;
    try{
-    const pair=await getToken(p.address);
-    if(!pair)continue;
-    const price=Number(pair.priceUsd);
-    if(!price)continue;
-    p.price=price;
+    const r=await fetch(TOKEN_URL+encodeURIComponent(p.mint));
+    if(!r.ok)continue;
+    const j=await r.json();
+    const pairs=(j.pairs||[])
+     .filter(x=>x.chainId==="solana"&&Number(x.fdv)>0)
+     .sort((a,b)=>(Number(b.liquidity?.usd)||0)-(Number(a.liquidity?.usd)||0));
+    if(!pairs.length)continue;
 
-    const change=(price/p.entry-1)*100;
+    const currentFDV=Number(pairs[0].fdv);
+    p.currentMC=p.entryMC*(currentFDV/p.entryFDV);
+    const change=(p.currentMC/p.entryMC-1)*100;
     const s=settings();
 
-    if(change>=s.tp)closePaper(p.address,"TAKE PROFIT");
-    else if(change<=-s.sl)closePaper(p.address,"STOP LOSS");
+    if(change>=s.tp)closePosition(p.mint,"TAKE PROFIT");
+    else if(change<=-s.sl)closePosition(p.mint,"STOP LOSS");
    }catch(e){}
   }
   render();
  }finally{
-  pricing=false;
+  priceBusy=false;
  }
 }
-function closePaper(address,reason){
- const p=data.positions.find(x=>x.address===address);
+function closePosition(mint,reason){
+ const p=account.positions.find(x=>x.mint===mint);
  if(!p)return;
- const proceeds=p.amount*p.price/p.entry;
+ const proceeds=p.amount*(p.currentMC/p.entryMC);
  const profit=proceeds-p.amount;
- data.cash+=proceeds;
- data.realized+=profit;
- data.positions=data.positions.filter(x=>x.address!==address);
- data.history.unshift({
-  symbol:p.symbol,
-  profit,
-  reason,
-  time:new Date().toLocaleString()
+ account.cash+=proceeds;
+ account.realized+=profit;
+ account.positions=account.positions.filter(x=>x.mint!==mint);
+ account.history.unshift({
+  symbol:p.symbol,profit,reason,time:new Date().toLocaleString()
  });
 }
-function startBot(){
+async function startBot(){
  if(running)return;
  running=true;
  render();
- scan();
- updatePrices();
- scanTimer=setInterval(scan,30000);
- priceTimer=setInterval(updatePrices,15000);
+ connection.textContent="Getting SOL price and connecting to new-launch feed...";
+ try{await getSolPrice()}catch(e){
+  connection.textContent="SOL price lookup failed. Launches may be detected, but automatic paper buys will wait until price lookup works.";
+ }
+ connect();
+ priceTimer=setInterval(updatePositions,12000);
 }
 function stopBot(){
  running=false;
- clearInterval(scanTimer);
+ clearTimeout(reconnectTimer);
  clearInterval(priceTimer);
+ if(socket){
+  socket.onclose=null;
+  socket.close();
+  socket=null;
+ }
+ connection.textContent="Bot stopped. Open positions are saved.";
  render();
- document.getElementById("scanner").textContent="Bot stopped.";
 }
-function resetBot(){
+function resetAccount(){
  if(!confirm("Reset your paper account to $100?"))return;
  stopBot();
- data={cash:100,positions:[],history:[],realized:0};
+ account={cash:100,positions:[],history:[],realized:0};
+ launches=[];
+ seen.clear();
  render();
- document.getElementById("scanner").textContent="Waiting for scanner...";
 }
 render();
 </script>
