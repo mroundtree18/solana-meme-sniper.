@@ -6,6 +6,55 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b1220;color:#edf2ff;font:16px system-ui,-apple-system,sans-serif}.wrap{max-width:760px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.tag{color:#a7f3d0;background:#064e3b;padding:6px 10px;border-radius:20px;font-size:12px}.card{background:#141f33;border:1px solid #263550;border-radius:16px;padding:18px;margin:16px 0}.muted{color:#9aabc7;font-size:14px}.balance{font-size:34px;font-weight:750;margin:6px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}input{width:100%;padding:13px;border-radius:10px;border:1px solid #354663;background:#0c1729;color:white;font-size:15px;margin:7px 0 12px}button{border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer;background:#6ee7b7;color:#06281d}button.secondary{background:#34445f;color:white}button:disabled{opacity:.5}.row{display:flex;gap:9px;flex-wrap:wrap}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:10px 5px;border-bottom:1px solid #2a3850}small{color:#9aabc7}.notice{font-size:13px;color:#fcd98b;line-height:1.5}@media(max-width:500px){.grid{grid-template-columns:1fr}}
 </style></head>
+  <div style="padding:20px;text-align:center">
+
+  <button onclick="scanTokens()" style="padding:15px 30px;background:#20c997;color:black;border:0;border-radius:10px;font-weight:bold">
+
+    SCAN NOW
+
+  </button>
+
+  <p id="scanStatus">Ready to scan Solana tokens</p>
+
+</div>
+
+<script>
+
+async function scanTokens() {
+
+  const status = document.getElementById("scanStatus");
+
+  status.innerText = "Scanning Solana tokens...";
+
+  try {
+
+    const response = await fetch(
+
+      "https://api.dexscreener.com/token-profiles/latest/v1"
+
+    );
+
+    const tokens = await response.json();
+
+    const solanaTokens = tokens.filter(
+
+      token => token.chainId === "solana"
+
+    );
+
+    status.innerText =
+
+      "Found " + solanaTokens.length + " recent Solana token profiles.";
+
+  } catch (error) {
+
+    status.innerText = "Scan failed. Try again.";
+
+  }
+
+}
+
+</script>
 <body><main class="wrap">
 <div class="top"><div><h1 style="margin:0;font-size:24px">Solana Meme Sniper</h1><div class="muted">Paper-trading dashboard</div></div><span class="tag">SIMULATION ONLY</span></div>
 <section class="card"><div class="muted">Virtual wallet balance</div><div class="balance" id="balance">$100.00</div><div class="grid"><div><small>Open positions</small><h2 id="count">0</h2></div><div><small>Realized P/L</small><h2 id="pnl">$0.00</h2></div></div></section>
